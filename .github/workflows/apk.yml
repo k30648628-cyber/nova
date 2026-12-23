@@ -16,7 +16,7 @@ jobs:
       - name: Restaurar HTML original do NOVA 7.1
         run: |
           mkdir -p www
-          base64 -d www/index.html.gz.b64 | gzip -d > www/index.html
+          unzip -p NOVA_GitHub_APK.zip NOVA_APK_GitHub/www/index.html > www/index.html
           test -s www/index.html
 
       - name: Configurar Node.js
