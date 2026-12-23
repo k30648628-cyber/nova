@@ -1,0 +1,16 @@
+{
+  "name": "nova-sensibilidade-free-fire",
+  "version": "7.1.0",
+  "private": true,
+  "description": "NOVA - Sensibilidade Free Fire",
+  "scripts": {
+    "android:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.2.0",
+    "@capacitor/core": "6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.0"
+  }
+}
