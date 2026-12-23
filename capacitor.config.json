@@ -1,0 +1,8 @@
+{
+  "appId": "com.nova.sensibilidade",
+  "appName": "NOVA",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
