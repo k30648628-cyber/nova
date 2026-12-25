@@ -2,45 +2,581 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#100d20">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="NOVA">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="apple-touch-icon" href="./icon.svg">
-<title>NOVA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100d22">
+<title>NOVA Sensibilidade</title>
+<link rel="icon" href="data:image/png;base64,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"><link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="claude:search" content="NOVA é um app de sensibilidade para jogos de tiro no celular. Gera valores de mira, revisa um print da sensibilidade atual e tem um treino de mira. Visual escuro roxo e ciano.">
 <style>
-html,body{margin:0;min-height:100%;background:#100d20;color:#fff;font-family:system-ui,sans-serif}
-#loading{min-height:100vh;display:grid;place-content:center;text-align:center;padding:24px;box-sizing:border-box}
-#loading p{color:#c7c0dc}
-#loading small{color:#9188aa}
+:root{--bg:#0d0b19;--panel:#171329;--panel2:#211a3c;--text:#f7f4ff;--muted:#aaa3c5;--line:#342b55;--purple:#9b72ff;--cyan:#5ce6e6;--good:#73e0b0}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#35215f 0%,#0d0b19 48%);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(100%,520px);margin:auto;padding:26px 18px calc(34px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#b18aff,#6740dc);display:grid;place-items:center;font-weight:900;font-size:22px;box-shadow:0 8px 28px #8b5cff55}
+.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:2px;font-weight:800}
+.brand strong{font-size:20px;letter-spacing:1px}
+.pill{border:1px solid #514078;color:#d9ccff;background:#211a3c;padding:7px 10px;border-radius:99px;font-size:11px;font-weight:800}
+.hero{margin:14px 0 22px}
+.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:2px;font-weight:900}
+h1{font-size:32px;line-height:1.1;margin:7px 0 9px}
+.hero p{color:var(--muted);margin:0;font-size:14px;max-width:390px}
+.panel{background:linear-gradient(160deg,#1b1630,#141124);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 12px 34px #0003}
+.panel h2{font-size:15px;margin:0 0 14px}
+.field{margin:14px 0}
+label{display:block;font-weight:750;font-size:13px;margin:0 0 8px}
+select{width:100%;background:#100d20;color:var(--text);border:1px solid #40345f;border-radius:12px;padding:13px 14px;font:inherit;outline:none}
+select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #9b72ff25}
+.hint{color:var(--muted);font-size:11px;margin:6px 2px 0}
+button{font:inherit;border:0;cursor:pointer}
+.primary{width:100%;border-radius:14px;padding:15px;background:linear-gradient(100deg,#a77aff,#7449e8);color:white;font-weight:900;font-size:15px;box-shadow:0 9px 24px #8c5bff3d;margin-top:8px}
+.primary:active,.secondary:active{transform:scale(.99)}
+.result{display:none}
+.result.show{display:block;animation:rise .3s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.result-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.result-head h2{margin:0;font-size:18px}
+.result-head span{font-size:10px;color:var(--good);font-weight:800;letter-spacing:1px}
+.sens{padding:12px 0;border-bottom:1px solid #302747}
+.sens:last-of-type{border:0}
+.sens-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sens-name{font-size:13px;color:#ddd7f1;font-weight:650}
+.value{font-size:21px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+.track{height:7px;background:#342b4d;border-radius:20px;overflow:hidden}
+.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#7550e8,#66e1dc)}
+.note{font-size:12px;color:var(--muted);margin:14px 0 0}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.secondary{padding:12px;border-radius:12px;background:#2a2147;border:1px solid #514078;color:#eee8ff;font-weight:800;font-size:13px}
+.secondary.accent{background:#163b42;border-color:#28646b;color:#bffafa}
+footer{text-align:center;color:#766f91;font-size:10px;padding:18px 8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e8fff7;color:#123b30;padding:10px 16px;border-radius:99px;font-size:12px;font-weight:800;transition:.2s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:520px){main{padding-top:34px}}
+[hidden]{display:none!important}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tabs button{padding:11px 4px;border-radius:12px;background:var(--panel2);color:var(--muted);font-weight:800;font-size:13px}
+.tabs button[aria-pressed=true]{background:var(--purple);color:#100d22}
+#splash{position:fixed;inset:0;z-index:5;background:radial-gradient(ellipse at 50% 30%,#35215f,#0d0b19 65%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+#splash .logo{width:96px;height:96px;border-radius:30px;font-size:48px;animation:glow 1.8s ease-in-out infinite alternate}
+#splash .primary{max-width:280px}
+@keyframes glow{to{box-shadow:0 0 46px #9b72ff}}
+.fill{animation:grow .6s ease}
+@keyframes grow{from{width:0}}
+.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:9px}
+.item small{display:block;color:var(--muted)}
+input{width:100%;background:#100d20;color:var(--text);border:1px solid #40345f;border-radius:12px;padding:13px 14px;font:inherit}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+body[data-tema=azul]{--purple:#5aa9ff;--panel:#10233d;--panel2:#173255;--line:#27496f;background:#08152a}
+body[data-tema=preto]{--purple:#c7c7d1;--panel:#111;--panel2:#1c1c1c;--line:#333;background:#000}
+body[data-tema] .panel{background:var(--panel)}
+body[data-tema] .primary,body[data-tema] .logo{background:var(--purple);color:#08152a}
+body[data-tema] select,body[data-tema] input,body[data-tema] .secondary{background:var(--panel2);border-color:var(--line)}
+section.panel:not([hidden]){animation:rise .25s ease}
+.panel{box-shadow:0 0 18px #9b72ff30,0 0 2px #5ce6e6}
+.primary{box-shadow:0 0 22px #9b72ffaa}
+.sens{animation:rise .35s ease}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:3;display:flex;overflow-x:auto;background:var(--bg);padding:8px 0}
+.tabs button{flex:0 0 auto;padding:11px 14px}
+input[type=range]{padding:0;border:0;accent-color:var(--purple)}
+body.lite *{animation:none!important;transition:none!important;box-shadow:none!important}
+#test{position:fixed;inset:0;z-index:4;background:#07060f;display:flex;flex-direction:column;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(10px + env(safe-area-inset-bottom,0px));overflow:auto}
+.bar{display:flex;justify-content:space-between;align-items:center}.bar h2{margin:0}
+#menu,#over{width:100%;max-width:520px;margin:auto}
+#menu label{margin-top:8px}
+.mode{display:block;width:100%;text-align:left;margin-top:9px;padding:14px;border-radius:14px;background:#171329;color:#fff;border:1px solid #9b72ff;box-shadow:0 0 14px #9b72ff55;font-weight:800}
+.mode small{display:block;font-weight:400;color:#aaa3c5}
+#game{flex:1;display:flex;flex-direction:column;gap:8px;min-height:360px}
+#cv{flex:1;min-height:0;width:100%;touch-action:none;border-radius:16px;border:1px solid #5ce6e6;box-shadow:0 0 18px #5ce6e655;background:#0d0b19}
+.hud{display:flex;justify-content:space-between;font-weight:800;font-variant-numeric:tabular-nums}
+#fire{padding:20px;font-size:20px;touch-action:none;user-select:none;margin:0}
+#gotest,.tabs [data-t=test]{border:1px solid #5ce6e6;box-shadow:0 0 16px #5ce6e688}
+#splash{background:#0b0717;justify-content:space-between;padding:calc(36px + env(safe-area-inset-top,0px)) 24px calc(32px + env(safe-area-inset-bottom,0px));overflow:auto}
+.sp-top h1{font:italic 900 68px/1 system-ui,sans-serif;letter-spacing:6px;margin:0}.sp-top span{color:var(--muted);font-size:13px}
+.sp-mira{width:min(82vw,46vh,340px);flex:none;fill:none;stroke-linecap:round}
+.sp-dial{stroke:var(--purple);stroke-width:2;transform-origin:120px 120px;animation:gira 40s linear infinite}
+.sp-alvo{stroke:#5d4b91;stroke-width:4}.sp-cruz{stroke:#5ce6e6;stroke-width:3;animation:puxa 1.3s .4s cubic-bezier(.2,.9,.2,1) both}
+@keyframes gira{to{transform:rotate(360deg)}}@keyframes puxa{from{transform:translateY(62px)}}
+.sp-base{width:100%;max-width:320px}.sp-base p{margin:0 0 18px;font-size:17px}#splash .primary{max-width:none}
+body{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}input{-webkit-user-select:text;user-select:text}
+#base{position:fixed;left:0;right:0;bottom:0;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);background:#0b0717;border-top:1px solid var(--purple);padding-bottom:env(safe-area-inset-bottom,0px)}#base button{padding:15px;background:none;color:var(--muted);font-weight:800}#base button[aria-current=true]{color:#5ce6e6}main{padding-bottom:96px}.toast{bottom:80px}.item summary{font-weight:800}
+#neve{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}#neve i{position:absolute;top:-24px;font-style:normal;opacity:.5;animation:cai linear infinite}
+@keyframes cai{to{transform:translate(24px,108vh) rotate(200deg)}}@media(prefers-reduced-motion:reduce){#neve{display:none}}body.lite #neve{display:none}
+#luzes{display:none;height:14px;background:radial-gradient(circle,var(--a) 4px,transparent 5px) 0 0/44px 14px,radial-gradient(circle,var(--b) 4px,transparent 5px) 22px 0/44px 14px;border-top:1px solid var(--c)}
+body[data-season] #luzes{display:block}
+html body[data-season]{--purple:var(--a);--cyan:var(--c);--line:var(--c);background:radial-gradient(ellipse at 50% -10%,var(--t) 0%,var(--bg) 55%)}
+html body[data-season] .panel{background:var(--panel);border:1px solid var(--c);box-shadow:0 0 12px #0006}
+html body[data-season] .primary,html body[data-season] .logo{background:var(--a);color:#fff;text-shadow:0 1px 3px #000a;border:1px solid var(--c)}
+html body[data-season] .secondary,html body[data-season] select,html body[data-season] input{border-color:var(--b);background:var(--panel)}
+html body[data-season] #splash{background:radial-gradient(ellipse at 50% 30%,var(--t),var(--bg) 70%)}
+body[data-season] .logo{position:relative}body[data-season] .logo::after{content:var(--e);position:absolute;top:-10px;left:-8px;font-size:.6em}
+body[data-season] .panel h2::before{content:var(--e) " "}
+.temas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.temas button[aria-pressed=true]{outline:3px solid var(--cyan)}
 </style>
 </head>
 <body>
-<div id="loading"><div><h1>NOVA</h1><p>Preparando o NOVA para seu dispositivo…</p><small>Isso pode levar alguns segundos.</small></div></div>
+<div id="splash">
+<div class="sp-top"><h1>NOVA</h1><span>versão 8.0</span></div>
+<svg class="sp-mira" viewBox="0 0 240 240" aria-hidden="true">
+<g class="sp-dial"><line x1="120" y1="6" x2="120" y2="20" transform="rotate(0 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(9 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(18 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(27 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(36 120 120)"/><line x1="120" y1="6" x2="120" y2="20" transform="rotate(45 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(54 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(63 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(72 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(81 120 120)"/><line x1="120" y1="6" x2="120" y2="20" transform="rotate(90 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(99 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(108 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(117 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(126 120 120)"/><line x1="120" y1="6" x2="120" y2="20" transform="rotate(135 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(144 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(153 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(162 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(171 120 120)"/><line x1="120" y1="6" x2="120" y2="20" transform="rotate(180 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(189 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(198 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(207 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(216 120 120)"/><line x1="120" y1="6" x2="120" y2="20" transform="rotate(225 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(234 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(243 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(252 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(261 120 120)"/><line x1="120" y1="6" x2="120" y2="20" transform="rotate(270 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(279 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(288 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(297 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(306 120 120)"/><line x1="120" y1="6" x2="120" y2="20" transform="rotate(315 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(324 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(333 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(342 120 120)"/><line x1="120" y1="6" x2="120" y2="13" transform="rotate(351 120 120)"/></g>
+<path class="sp-alvo" d="M120 75a20 20 0 1 1-.1 0M76 184c0-40 18-61 44-61s44 21 44 61"/>
+<g class="sp-cruz"><circle cx="120" cy="95" r="13"/><path d="M120 70v17M120 103v17M95 95h17M128 95h17"/></g>
+</svg>
+<div class="sp-base"><p>Ajuste a sensibilidade,<br>treine a mira e compare.</p></div>
+</div>
+<main>
+<header>
+ <div class="brand"><div class="logo">N</div><div><small>SEU AJUSTE, SEU JOGO</small><strong>NOVA</strong></div></div>
+ <div class="pill">NOVA • CONFIG</div>
+</header>
+<nav class="tabs" hidden><button data-t="create" aria-pressed="true">🎯 Criar</button><button data-t="favs" aria-pressed="false">★ Favoritos</button><button data-t="hist" aria-pressed="false">🕘 Histórico</button><button data-t="test" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-4px"><circle cx="12" cy="12" r="7"/><path d="M12 1v7M12 16v7M1 12h7M16 12h7"/></svg> Teste</button><button data-t="comp" aria-pressed="false">⚖️ Comparar</button><button data-t="me" aria-pressed="false">👤 Perfil</button><button data-t="news" aria-pressed="false">🆕 Novidades</button><button data-t="bank" aria-pressed="false">📚 Banco</button><button data-t="pro" aria-pressed="false">🏆 Pro</button></nav>
+<button class="secondary" id="volta" data-go="home" hidden>← Voltar à tela inicial</button><section class="panel" id="favs" hidden></section>
+<section class="panel" id="hist" hidden></section>
+<section id="test" hidden>
+<div class="bar"><h2>Treino NOVA</h2><button class="secondary" id="quit">← Voltar</button></div>
+<div id="menu"><label for="sight">Mira</label><select id="sight"></select><label for="dist">Distância do alvo</label><select id="dist"><option value="0">Misturada</option><option value="24">Perto</option><option value="17">Média</option><option value="11">Longe</option></select><div id="modes"></div><p class="note">Arraste na arena para mover a mira e toque em Atirar. O resultado mede só o seu desempenho aqui no NOVA, não a mira no jogo.</p></div>
+<div id="game" hidden><div class="hud" id="hud"></div><canvas id="cv"></canvas><button class="primary" id="fire">Atirar</button></div>
+<div id="over" hidden aria-live="polite"></div>
+</section>
+<section class="panel" id="comp" hidden><h2>⚖️ Comparador</h2><div class="field"><label for="ca">Configuração A</label><select id="ca"></select></div><div class="field"><label for="cb">Configuração B</label><select id="cb"></select></div><div id="diff"></div></section>
+<section class="panel" id="me" hidden><h2>👤 Perfil do jogador</h2><div class="field"><label for="nick">Nome</label><input id="nick" maxlength="20"></div><div class="field"><label for="avatar">Avatar</label><select id="avatar"><option>🦊</option><option>🐺</option><option>🐉</option><option>👻</option><option>🔥</option><option>🎯</option></select></div><div class="field"><label for="theme">Tema</label><select id="theme"><option value="">Roxo original</option><option value="azul">Azul</option><option value="preto">Escuro</option></select></div><div class="field"><label for="pic">Foto do jogador</label><img id="img" alt="Sua foto" width="96" height="96" style="border-radius:50%;object-fit:cover" hidden><input type="file" id="pic" accept="image/*"></div><div class="field"><label for="bio">Biografia</label><input id="bio" maxlength="120"></div><button class="primary" id="perf">Salvar perfil</button><button class="secondary" data-go="cfg">Segurança e notificações</button><p class="note">NOVA 8.0</p><div id="stats"></div></section>
+<section class="panel" id="news" hidden><h2>🆕 Central de atualizações</h2><p><b>Versão atual: 8.0</b></p><p class="note">8.0: temas sazonais automáticos, central de temas e revisão geral.<br>7.3: perguntas e foto separadas, com histórico e favoritos próprios, e botão voltar.<br>7.2: revisão da sensibilidade por foto e entrada automática.<br>7.1: a sensibilidade só é gerada depois de responder às perguntas.</p><p class="note">7.0: nova tela de abertura, botão voltar do Android e preparo para APK.</p><p class="note">6.0: novo simulador de mira com cinco modos, resultados e ajuste recomendado.</p><p class="note">5.0: 5 opções, avaliação, teste de velocidade, banco, área Pro, detecção do aparelho e estatísticas.</p><p class="note">3.0: perfis prontos, nível do jogador, novas combinações, teste de mira, comparador, perfil, temas.</p><p class="note">2.0: favoritos com nome, histórico, tela inicial, tela do celular e controle da mira.</p><p class="note">1.0: sensibilidade, DPI, botão de tiro, armas, copiar.</p></section>
+<section class="panel" id="bank" hidden><h2>📚 Banco de configurações</h2><input id="q" placeholder="Buscar: Samsung, rush, 4 dedos"><p class="note">Calculadas pelas regras do NOVA. Não foram testadas em cada aparelho.</p><div id="found"></div></section>
+<section class="panel" id="pro" hidden><h2>🏆 NOVA Pro</h2><p class="note">Ajuste fino para quem já tem experiência. Depois compare na aba Comparar.</p><div id="sliders"></div><button class="primary" id="usepro">Usar estes valores</button></section>
+<section id="home"><div class="panel"><h2>NOVA 8.0</h2><p id="ola"></p>
+<button class="primary" data-go="create">Gerar sensibilidade por perguntas</button><button class="primary" data-go="porfoto">📷 Sensibilidade por foto</button><div class="actions"><button class="secondary" data-go="test">Teste de Mira</button><button class="secondary" data-go="favs">Minhas Configurações</button><button class="secondary" data-go="hist">Histórico</button><button class="secondary" data-go="guns">Armas Recomendadas</button><button class="secondary" data-go="cfg">Configurações</button><button class="secondary" data-go="comp">Comparar</button><button class="secondary" data-go="bank">Banco</button><button class="secondary" data-go="pro">Pro</button><button class="secondary" data-go="news">Novidades</button><button class="secondary" data-go="me">Perfil</button></div></div></section>
+<section class="panel" id="guns" hidden><h2>Armas recomendadas</h2><div class="field"><select id="cat" aria-label="Categoria"></select></div><div id="gun"></div></section>
+<section class="panel" id="cfg" hidden><h2>Configurações</h2><div id="tbox"></div><label><input type="checkbox" id="vib" style="width:auto"> Vibração</label><br><label><input type="checkbox" id="som" style="width:auto"> Sons</label><br><label><input type="checkbox" id="avisos" style="width:auto"> Avisos dentro do app</label><br><div class="field"><label for="lang">Idioma</label><select id="lang"><option value="0">Português</option><option value="1">English</option><option value="2">Español</option></select></div>
+<details class="item"><summary>Minha Conta</summary><p class="note">O NOVA não usa login nem senha. Seu perfil fica salvo neste aparelho e navegador.</p><button class="secondary" data-go="me">Editar perfil</button></details>
+<details class="item"><summary>Privacidade e Segurança</summary><p class="note">Favoritos, histórico e perfil ficam no seu navegador. O print enviado para revisão é processado pela IA do Claude.</p><button class="secondary" id="apagar">Apagar meus dados</button></details>
+<details class="item"><summary>Sobre o NOVA</summary><p class="note">Versão 8.0. Ferramenta independente, sem vínculo com a Garena. Os valores são sugestões por regras, para testar no jogo.</p></details>
+<button class="primary" id="salvar">Salvar alterações</button></section>
+<nav id="base"><button data-go="home">Início</button><button data-go="hist">Histórico</button><button data-go="me">Perfil</button></nav>
+<section id="porfoto" hidden><button class="secondary" data-go="home">← Voltar à tela inicial</button>
+<h2>📷 Sensibilidade por foto</h2><p class="note"><span id="desc">Envie o print da sua sensibilidade atual. A IA revisa e cria uma nova em cima dela.</span></p>
+<button class="primary" id="foto" style="margin:0 0 12px">📷 Escolher o print</button>
+<input type="file" id="arq" accept="image/*" hidden>
+<section class="panel" id="rev" hidden><h2>📷 Revisão da sua sensibilidade</h2>
+<p class="note" id="status" aria-live="polite"></p><div id="lidos"></div>
+<div class="field"><label for="puxada">Quando você puxa a mira, o que acontece?</label><select id="puxada"><option value="-8">Passa da cabeça</option><option value="8">Não chega na cabeça</option><option value="0" selected>Chega, quero só um ajuste leve</option></select></div>
+<button class="primary" id="nova">Criar nova por cima</button><p class="note" id="mudou"></p><div class="actions" id="pos" hidden><button class="secondary" id="fsave">★ Salvar</button><button class="secondary" id="fcopy">▣ Copiar</button><button class="secondary accent" id="ftest" style="grid-column:1/-1">🎯 Testar</button></div></section>
+</section>
+<div id="create"><button class="secondary" data-go="home" style="margin-bottom:12px">← Voltar à tela inicial</button><button class="primary" id="gotest" style="margin:0 0 12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:-4px"><circle cx="12" cy="12" r="7"/><path d="M12 1v7M12 16v7M1 12h7M16 12h7"/></svg> Treinar a mira</button><button class="secondary" id="detect" style="width:100%">📱 Detectar meu aparelho</button><p class="note" id="dev"></p><label class="note"><input type="checkbox" id="lite" style="width:auto"> Modo leve (sem animações)</label>
+<section class="hero">
+ <div class="eyebrow">SENSIBILIDADE PERSONALIZADA</div>
+ <h1>Encontre seu melhor<br>ajuste de mira.</h1>
+ <p>Responda algumas perguntas e gere uma configuração inicial pensada para seu aparelho e seu estilo de jogo.</p>
+</section>
+<section class="panel">
+ <h2>⚙️ Personalize sua configuração</h2>
+ <div class="field"><label for="profile">🎯 Objetivo</label><select id="profile"><option value="" disabled selected>Escolha uma opção</option><option value="1">Puxar capa</option><option value="5">Precisão</option><option value="6">Controle de mira</option></select></div>
+ <div class="field"><label for="level">🎮 Sua experiência</label><select id="level"><option value="" disabled selected>Escolha uma opção</option><option value="0">Intermediário</option><option value="1">Iniciante</option><option value="2">Experiente</option></select></div>
+ <div class="field">
+  <label for="phone">Nível do aparelho</label>
+  <select id="phone"><option value="" disabled selected>Escolha uma opção</option><option value="14">Básico</option><option value="0">Intermediário</option><option value="-10">Avançado</option><option value="-22">iPhone</option></select>
+ </div>
+ <div class="field">
+  <label for="style">Como você costuma jogar?</label>
+  <select id="style"><option value="" disabled selected>Escolha uma opção</option><option value="12">Agressivo</option><option value="0">Equilibrado</option><option value="-14">Estratégico</option></select>
+ </div>
+ <div class="field">
+  <label for="fingers">Quantos dedos você usa?</label>
+  <select id="fingers"><option value="" disabled selected>Escolha uma opção</option><option value="4">2 dedos</option><option value="0">3 dedos</option><option value="-4">4 dedos</option><option value="-7">5 ou mais</option></select>
+ </div>
+ <div class="field">
+  <label for="aim">Como sua mira está se comportando?</label>
+  <select id="aim"><option value="" disabled selected>Escolha uma opção</option>
+   <option value="0">Normal / ainda não sei</option>
+   <option value="12">Não sobe o suficiente</option>
+   <option value="-12">Passa da cabeça</option>
+  </select>
+  <div class="hint">Isso ajuda o NOVA a ajustar os valores sugeridos.</div>
+ </div>
+ <div class="field">
+  <label for="sabe">DPI</label><select id="sabe"><option value="1">Conheço minha DPI</option><option value="0">Não sei</option></select><label for="dpi">DPI / menor largura atual (opcional, Android)</label>
+  <input id="dpi" type="number" inputmode="numeric" placeholder="Ex.: 411" style="width:100%;background:#100d20;color:var(--text);border:1px solid #40345f;border-radius:12px;padding:13px 14px;font:inherit">
+ </div>
+ <div class="field"><label for="hz">📱 Tela do celular</label><select id="hz"><option value="" disabled selected>Escolha uma opção</option><option value="0">60 Hz / não sei</option><option value="-3">90 Hz</option><option value="-6">120 Hz ou mais</option></select></div>
+ <div class="field"><label for="feel">🕹️ Como quer a mira?</label><select id="feel"><option value="" disabled selected>Escolha uma opção</option><option value="-9">Mais controle</option><option value="0">Equilibrada</option><option value="9">Mais rápida</option></select></div>
+ <button class="primary" id="generate">✦ GERAR MINHA SENSIBILIDADE</button>
+</section>
+<section class="panel result" id="result" aria-live="polite">
+ <div class="result-head"><h2>🎯 Sua configuração NOVA</h2><span>GERADA</span></div>
+ <div id="values"></div><div class="field"><label for="stars">Depois de testar, avalie</label><select id="stars"><option value="">Escolha uma nota</option><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></div><button class="secondary" id="five" style="width:100%">Ver 5 opções</button><div id="opts"></div>
+ <p class="note" id="extra"></p>
+ <div class="field"><label for="name">Nome da configuração</label><input id="name" maxlength="30" placeholder="Ex.: Meu rush"></div>
+ <button class="secondary accent" id="testar" style="width:100%;margin-bottom:8px">🎯 Testar esta configuração</button><button class="secondary" id="save" style="width:100%">★ Salvar nos favoritos</button>
+ <button class="primary" id="ok">OK, configurar outro celular</button>
+ <p class="note">Use estes números como ponto de partida. Teste no campo de treinamento e faça pequenos ajustes: cada aparelho, versão do jogo e preferência podem mudar a sensação da mira.</p>
+ <div class="actions">
+  <button class="secondary" id="vary" style="grid-column:1/-1">🎲 Gerar nova combinação</button>
+  <button class="secondary accent" id="copy">▣ Copiar valores</button>
+  <button class="secondary" id="again">✎ Mudar respostas</button>
+ </div>
+</section>
+</div>
+<footer>NOVA • Ferramenta independente de sugestão de sensibilidade.<br>Não é afiliada nem vinculada à Garena.</footer>
+</main>
+<div class="toast" id="toast">Configuração copiada!</div>
 <script>
-(async()=>{
+const $=id=>document.getElementById(id);
+const base=[["Geral",172],["Ponto vermelho",164],["Mira 2x",152],["Mira 4x",142],["Mira AWM",82],["Olhadinha",130]];
+let current=[];
+const ids=["phone","style","fingers","aim","hz","feel","profile","level"];
+const perfil=[[0,0,0,0,0,0],[12,14,8,6,0,0],[14,12,4,0,-6,16],[0,0,0,0,0,0],[-10,-8,-6,-4,6,-8],[-12,-14,-12,-10,-6,-8],[-8,-8,-8,-6,-4,-4]];
+const nivel=[0,-8,6];
+const read=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+/* peso de cada resposta por mira: Geral, Ponto, 2x, 4x, AWM, Olhadinha */
+const pesos={phone:[1,1,.9,.8,.5,.7],style:[1,.9,.6,.4,.3,.8],fingers:[1,1,.8,.8,.5,1.5],aim:[1,1.1,1,.9,.4,0],hz:[1,1,1,1,.7,.7],feel:[1,1,1.1,1.2,1.3,.6],profile:[0,0,0,0,0,0],level:[0,0,0,0,0,0]};
+function snapshot(name){return{name,date:new Date().toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}),answers:ids.map(i=>$(i).value),dpi:$("dpi").value,values:current}}
+function generate(scroll=true){
+ current=base.map(([name,value],i)=>({name,value:Math.max(0,Math.min(200,Math.round(ids.reduce((t,id)=>t+Number($(id).value)*pesos[id][i],value+perfil[$("profile").value||0][i]+nivel[$("level").value||0]))))}));
+ paint();
+ remember();
+ if(scroll)write("nova_count",count()+1);
+ if(scroll){write("nova_hist",[snapshot($("style").selectedOptions[0].text),...read("nova_hist")].slice(0,50));$("result").scrollIntoView({behavior:"smooth",block:"start"})}
+}
+const armas={"12":"MP40, UMP e M1014 (combate de perto)","0":"SCAR, M4A1 e MP40 (perto e média distância)","-14":"AWM, Kar98k e Woodpecker (longa distância)"};
+function paint(){
+ $("values").innerHTML=current.map(item=>`<div class="sens"><div class="sens-top"><span class="sens-name">${item.name}</span><strong class="value">${item.value}</strong></div><div class="track"><div class="fill" style="width:${item.value/2}%"></div></div></div>`).join("");
+ $("extra").innerText=extras();
+ $("result").classList.add("show");
+}
+function extras(){
+ const size={"4":55,"0":50,"-4":45,"-7":42}[$("fingers").value||"0"];
+ const d=Number($("dpi").value);
+ let t="Melhores armas para este ajuste: "+armas[$("style").value||"0"]+".\nBotão de tiro: comece em "+size+"%.";
+ if($("phone").value==="-22")t+="\nDPI: no iPhone não se altera.";
+ else if(d>=300&&d<=600)t+="\nDPI para testar: "+Math.round(d*1.1)+" (anote o original, "+d+", para voltar).";
+ else t+="\nDPI: digite o seu valor atual (entre 300 e 600) para receber uma sugestão.";
+ return t;
+}
+const count=()=>Number(read("nova_count"))||read("nova_hist").length;
+function remember(){write("nova_sensitivity",{answers:ids.map(i=>$(i).value),dpi:$("dpi").value,values:current})}
+$("vary").onclick=()=>{generate(false);current=current.map(x=>({name:x.name,value:Math.max(0,Math.min(200,x.value+Math.floor(Math.random()*11)-5))}));paint();remember();write("nova_count",count()+1);write("nova_hist",[snapshot("Nova combinação"),...read("nova_hist")].slice(0,50))};
+let options=[];
+function compare(){
+ options=[...(current.length?[snapshot("Atual")]:[]),...favorites(),...read("nova_hist")];
+ ["ca","cb"].forEach((id,k)=>{$(id).innerHTML="";options.forEach((x,i)=>$(id).add(new Option(x.name+(x.date?" | "+x.date:""),i)));$(id).value=Math.min(k,options.length-1);$(id).onchange=diff});
+ diff();
+}
+function diff(){
+ const a=options[$("ca").value],b=options[$("cb").value],box=$("diff");
+ if(options.length<2){box.innerHTML='<p class="note">Gere ou salve pelo menos duas configurações.</p>';return}
+ box.innerHTML=a.values.map((x,i)=>{const d=b.values[i].value-x.value;return `<div class="sens sens-top"><span>${x.name}</span><b>${x.value} → ${b.values[i].value} (${d>0?"+":""}${d})</b></div>`}).join("")+'<div class="actions"><button class="secondary">Favoritar A</button><button class="secondary">Favoritar B</button></div>';
+ box.querySelectorAll("button").forEach((bt,k)=>bt.onclick=()=>{const x=[a,b][k],f=favorites().filter(y=>JSON.stringify(y)!==JSON.stringify(x));showToast(write("nova_favs",[x,...f])?"Favoritada!":"Não deu para salvar")});
+}
+const perfilSalvo=()=>{const p=read("nova_perfil");return Array.isArray(p)?{}:p};
+function theme(){document.body.dataset.tema=$("theme").value;if(!$("theme").value)delete document.body.dataset.tema}
+function me(){
+ const f=favorites(),h=read("nova_hist");
+ $("stats").innerHTML='<p><b></b></p><p class="note">Sensibilidades criadas: '+count()+'<br>Favoritas: '+f.length+'<br>Última criação: '+(h[0]?h[0].date:"nenhuma")+'</p>';
+ $("stats").querySelector("b").textContent=$("avatar").value+" "+($("nick").value||"Jogador");
+ f.concat().slice(0,5).forEach(x=>{const e=document.createElement("div");e.className="item";e.textContent="★ "+x.name;$("stats").appendChild(e)});
+}
+["nick","avatar","theme"].forEach(id=>$(id).oninput=()=>{write("nova_perfil",{nick:$("nick").value,avatar:$("avatar").value,theme:$("theme").value});theme();me()});
+{const p=perfilSalvo();["nick","avatar","theme"].forEach(id=>{if(p[id])$(id).value=p[id]});theme()}
+function favorites(){
+ let f=read("nova_favs");
+ const old=read("nova_fav");
+ if(old.length){f.push({name:"Favorita antiga",date:"",values:old});if(write("nova_favs",f))localStorage.removeItem("nova_fav")}
+ return f;
+}
+function apply(x){
+ ids.forEach((id,i)=>$(id).value=x.answers&&x.answers[i]!==undefined?x.answers[i]:"0");
+ $("dpi").value=x.dpi||"";$("name").value=x.name;current=x.values;paint();tab("create");
+ $("result").scrollIntoView({block:"start"});
+}
+function list(id,key,title,empty){
+ const box=$(id),data=key==="nova_favs"?favorites():read(key);
+ box.innerHTML="<h2>"+title+"</h2>"+(data.length?"":'<p class="note">'+empty+"</p>");
+ data.forEach((x,i)=>{
+  const el=document.createElement("div");el.className="item";
+  el.innerHTML='<strong></strong><small></small><div class="actions"><button class="secondary accent">Abrir</button><button class="secondary">Excluir</button></div>';
+  el.querySelector("strong").textContent=x.name;
+  el.querySelector("small").textContent=(x.date?x.date+" | ":"")+"Geral "+x.values[0].value;
+  const [o,d]=el.querySelectorAll("button");
+  o.onclick=()=>apply(x);
+  d.onclick=()=>{if(d.dataset.ok){data.splice(i,1);write(key,data);list(id,key,title,empty)}else{d.dataset.ok=1;d.textContent="Tocar de novo"}};
+  box.appendChild(el);
+ });
+}
+function tab(t){
+ ["create","favs","hist","test","comp","me","news","bank","pro"].forEach(i=>$(i).hidden=i!==t);
+ document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));
+ if(t==="test")startTest();
+ if(t==="comp")compare();
+ if(t==="me")me();
+ if(t==="favs")list("favs","nova_favs","Favoritos","Nenhum favorito ainda. Gere uma sensibilidade e salve com um nome.");
+ if(t==="hist")list("hist","nova_hist","Últimas 10 geradas","Nada por aqui ainda. O que você gerar aparece aqui.");
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+/* a mira leva 1,7 s para chegar no personagem; depois entra sozinho */
+setTimeout(()=>$("splash").hidden=true,2300);
+$("save").onclick=()=>{
+ const f=favorites(),name=$("name").value.trim()||"Configuração "+(f.length+1);
+ showToast(write("nova_favs",[snapshot(name),...f])?"Salva nos favoritos!":"Não deu para salvar");
+};
+$("ok").onclick=()=>{
+ ids.forEach(id=>$(id).value=id==="profile"?"0":"");
+ $("name").value="";
+ $("dpi").value="";
+ current=[];
+ $("result").classList.remove("show");
+ try{localStorage.removeItem("nova_sensitivity")}catch(e){}
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+function copyValues(){
+ if(!current.length)return;
+ const text="NOVA — Minha sensibilidade\n"+current.map(x=>x.name+": "+x.value).join("\n")+"\n"+extras();
+ const fallback=()=>{const t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();try{showToast(document.execCommand("copy")?undefined:"Não deu para copiar")}catch(e){showToast("Não deu para copiar")}t.remove()};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(()=>showToast()).catch(fallback)}else fallback();
+}
+function showToast(m="Configuração copiada!"){$("toast").textContent=m;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1800)}
+$("generate").addEventListener("click",()=>{
+ const falta=["level","profile","phone","style","fingers","aim","hz","feel"].find(i=>!$(i).value);
+ if(falta){showToast("Responda todas as perguntas");$(falta).scrollIntoView({behavior:"smooth",block:"center"});$(falta).focus({preventScroll:true});return}
+ generate();
+});
+$("again").addEventListener("click",()=>{$("phone").scrollIntoView({behavior:"smooth",block:"center"});$("phone").focus({preventScroll:true})});
+$("copy").addEventListener("click",copyValues);
+try{const saved=JSON.parse(localStorage.getItem("nova_sensitivity"));if(saved&&saved.answers){ids.forEach((id,i)=>{if(saved.answers[i]!==undefined)$(id).value=saved.answers[i]});$("dpi").value=saved.dpi||"";if(saved.values){current=saved.values;paint()}else generate(false)}}catch(e){}
+</script>
+<script>
+const clamp=v=>Math.max(0,Math.min(200,Math.round(v)));
+const nomes=base.map(b=>b[0]);
+const regra=a=>base.map(([name,v],i)=>({name,value:clamp(ids.reduce((t,id,k)=>t+Number(a[k])*pesos[id][i],v+perfil[a[6]||0][i]+nivel[a[7]||0]))}));
+const answers=()=>ids.map(i=>$(i).value);
+/* aprendizado: média das diferenças nas configurações com nota 4 ou 5 */
+const gosto=()=>{const l=read("nova_rate").filter(x=>x.stars>=4);return l.length?l.reduce((t,x)=>t+x.delta,0)/l.length:0};
+$("stars").onchange=()=>{if(!$("stars").value)return;const delta=current[0].value-regra(answers())[0].value;write("nova_rate",[{stars:+$("stars").value,delta,geral:current[0].value,date:new Date().toLocaleDateString("pt-BR")},...read("nova_rate")].slice(0,30));showToast("Avaliação salva")};
+$("five").onclick=()=>{const g=gosto(),r=regra(answers());$("opts").innerHTML="";
+ [["Recomendada",0],["Mais controle",-10],["Um pouco mais controle",-5],["Um pouco mais rápida",5],["Mais rápida",10]].forEach(([n,d],i)=>{
+  const v=r.map(x=>({name:x.name,value:clamp(x.value+g+d)})),b=document.createElement("button");b.className="secondary";b.style.cssText="width:100%;margin-top:8px";
+  b.textContent=(i?"":"✔ ")+n+": Geral "+v[0].value+", Ponto "+v[1].value+", 2x "+v[2].value;
+  b.onclick=()=>{current=v;paint();remember();$("stars").value=""};$("opts").appendChild(b)});
+ $("opts").insertAdjacentHTML("beforeend",'<p class="note">A recomendada segue suas respostas'+(g?" e as suas notas altas":"")+'.</p>')};
+/* banco */
+const fones=[["Samsung","Galaxy A05","0"],["Samsung","Galaxy A15","0"],["Samsung","Galaxy S23","-10"],["Motorola","Moto E13","14"],["Motorola","Moto G54","-10"],["Xiaomi","Redmi A2","14"],["Xiaomi","Redmi Note 13","0"],["Xiaomi","Poco X6","-10"],["Apple","iPhone 11","-22"],["Apple","iPhone 13","-22"]];
+function bank(){const words=$("q").value.toLowerCase().split(/\s+/),out=[];
+ fones.forEach(([f,m,p])=>[["Rush","12"],["Equilibrado","0"],["Sniper","-14"]].forEach(([st,sv])=>["4","0","-4"].forEach((fv,k)=>{
+  const name=m+" | "+st+" | "+(k+2)+" dedos";if(words.every(w=>(f+" "+name).toLowerCase().includes(w)))out.push({name,answers:[p,sv,fv,"0","0","0","0","0"]})})));
+ const box=$("found");box.innerHTML='<p class="note">'+out.length+" resultados"+(out.length>12?", mostrando 12. Busque para filtrar.":"")+"</p>";
+ out.slice(0,12).forEach(x=>{x.values=regra(x.answers);const e=document.createElement("div");e.className="item";e.innerHTML='<strong></strong><small>Geral '+x.values[0].value+'</small><div class="actions"><button class="secondary accent">Abrir</button><button class="secondary">★ Favoritar</button></div>';
+  e.querySelector("strong").textContent=x.name;const[o,f]=e.querySelectorAll("button");o.onclick=()=>apply(x);f.onclick=()=>showToast(write("nova_favs",[x,...favorites()])?"Favoritada!":"Não deu para salvar");box.appendChild(e)})}
+$("q").oninput=bank;
+/* pro */
+function pro(){if(!current.length){$("sliders").innerHTML='<p class="note">Gere sua sensibilidade primeiro.</p>';$("usepro").hidden=true;return}$("usepro").hidden=false;const v=current;$("sliders").innerHTML=v.map((x,i)=>`<div class="field"><label>${x.name}: <b>${x.value}</b></label><input type="range" min="0" max="200" value="${x.value}" aria-label="${x.name}"></div>`).join("");
+ $("sliders").querySelectorAll("input").forEach(n=>n.oninput=()=>n.parentNode.querySelector("b").textContent=n.value)}
+$("usepro").onclick=()=>{current=[...$("sliders").querySelectorAll("input")].map((n,i)=>({name:nomes[i],value:+n.value}));paint();remember();tab("create");$("result").scrollIntoView()};
+document.querySelector('[data-t=bank]').addEventListener("click",bank);document.querySelector('[data-t=pro]').addEventListener("click",pro);
+/* uso e estatísticas */
+const abrir=apply;apply=x=>{const u=perfilUso();u[x.name]=(u[x.name]||0)+1;write("nova_uso",[u]);abrir(x)};
+function perfilUso(){return read("nova_uso")[0]||{}}
+const meBase=me;me=()=>{meBase();const u=Object.entries(perfilUso()).sort((a,b)=>b[1]-a[1])[0],p=document.createElement("p");p.className="note";p.style.whiteSpace="pre-line";
+ p.textContent="Mais aberta: "+(u?u[0]+" ("+u[1]+"x)":"nenhuma ainda")+"\n\nTestes:\n"+(read("nova_tests").slice(0,5).map(t=>t.date+" "+t.sight+": "+(t.txt||t.h+"/8, "+t.t+" s")).join("\n")||"nenhum")+"\n\nAvaliações:\n"+(read("nova_rate").slice(0,5).map(x=>x.date+" Geral "+x.geral+": "+"★".repeat(x.stars)).join("\n")||"nenhuma");$("stats").appendChild(p)};
+/* aparelho */
+$("detect").onclick=()=>{const ua=navigator.userAgent,ios=/iPhone/.test(ua),ram=navigator.deviceMemory;let n=0,start;
+ $("dev").textContent="Medindo a tela...";
+ const step=t=>{start??=t;if(++n<31)return requestAnimationFrame(step);const hz=30000/(t-start);
+  $("hz").value=hz>105?"-6":hz>75?"-3":"0";if(ios)$("phone").value="-22";else if(ram)$("phone").value=ram<4?"14":ram<8?"0":"-10";
+  $("dev").textContent=(ios?"iPhone":/Android/.test(ua)?"Android":"Outro aparelho")+", tela medida perto de "+Math.round(hz)+" Hz"+(ram?", memória informada: "+ram+" GB (aproximada)":", memória não informada: escolha abaixo")+". Confira as respostas."};
+ requestAnimationFrame(step)};
+$("lite").onchange=()=>{document.body.classList.toggle("lite",$("lite").checked);write("nova_lite",[$("lite").checked])};
+if(read("nova_lite")[0]){$("lite").checked=true;document.body.classList.add("lite")}
+</script>
+<script>
+const MODOS={precisao:["Precisão","10 tiros em alvos parados, sem pressa",10],velocidade:["Velocidade","30 segundos para acertar o máximo",0,30],controle:["Controle","20 segundos mantendo a mira na cabeça, sem atirar",0,20],movimento:["Alvos em movimento","10 tiros em alvos andando",10],reflexo:["Reflexo","8 alvos que aparecem de surpresa",8]};
+const cv=$("cv"),g=cv.getContext("2d");let J=null,dedo=null,raf=0;
+base.forEach((b,i)=>{if(i<5)$("sight").add(new Option(b[0],i))});
+const valores=()=>current.length?current:regra(answers());
+function tela(t){["menu","game","over"].forEach(i=>$(i).hidden=i!==t)}
+function parar(){cancelAnimationFrame(raf);J=null;dedo=null}
+function startTest(){parar();tela("menu")}
+Object.entries(MODOS).forEach(([k,m])=>{const b=document.createElement("button");b.className="mode";b.innerHTML=m[0]+"<small>"+m[1]+"</small>";b.onclick=()=>jogar(k);$("modes").appendChild(b)});
+function alvo(){const w=cv.width,h=cv.height,k=+$("dist").value||[24,17,11][Math.random()*3|0];
+ J.a={x:40+Math.random()*(w-80),y:40+Math.random()*(h*.55),r:k,v:(Math.random()<.5?-1:1)*(70+Math.random()*60),vy:J.m==="controle"?45:0};
+ if(J.m!=="controle")J.mira={x:w/2,y:h-40};
+ J.de={x:J.mira.x,y:J.mira.y};J.t=performance.now();
+ if(J.m==="reflexo"){J.espera=J.t+800+Math.random()*1600;J.vis=false}}
+function jogar(m){parar();tela("game");cv.width=cv.clientWidth;cv.height=cv.clientHeight;
+ J={m,i:+$("sight").value,ini:performance.now(),last:performance.now(),n:0,h:0,tempos:[],razao:[],dentro:0,vis:true,marca:null,mira:{x:cv.width/2,y:cv.height/2}};
+ $("fire").hidden=m==="controle";alvo();raf=requestAnimationFrame(quadro)}
+function quadro(t){if(!J)return;const d=Math.max(0,Math.min(50,t-J.last))/1000;J.last=Math.max(t,J.last);const a=J.a,M=MODOS[J.m],seg=Math.max(0,(t-J.ini)/1000);
+ if(J.m==="movimento"||J.m==="controle"){a.x+=a.v*d;a.y+=a.vy*d;if(a.x<30||a.x>cv.width-30){a.v*=-1;a.x=Math.max(30,Math.min(cv.width-30,a.x))}if(a.y<30||a.y>cv.height*.65){a.vy*=-1;a.y=Math.max(30,Math.min(cv.height*.65,a.y))}}
+ if(J.m==="reflexo"){if(!J.vis&&t>=J.espera){J.vis=true;J.t=t}else if(J.vis&&t-J.t>1500){J.n++;if(J.n>=M[2])return fim();alvo()}}
+ const sobre=Math.hypot(J.mira.x-a.x,J.mira.y-a.y)<=a.r;
+ if(J.m==="controle"&&sobre)J.dentro+=d;
+ if(M[3]&&seg>=M[3])return fim();
+ $("hud").textContent=(M[3]?"⏱ "+(M[3]-seg).toFixed(1)+" s":"⏱ "+seg.toFixed(1)+" s")+(J.m==="controle"?"   No alvo: "+Math.round(J.dentro/Math.max(seg,.1)*100)+"%":"   Tiros: "+J.n+(M[2]?"/"+M[2]:"")+"   Acertos: "+J.h);
+ desenhar(sobre,t);raf=requestAnimationFrame(quadro)}
+function bola(x,y,r,c,f){g.beginPath();g.arc(x,y,r,0,7);if(f){g.fillStyle=c;g.fill()}else{g.strokeStyle=c;g.stroke()}}
+function desenhar(sobre,t){const a=J.a,m=J.mira;g.clearRect(0,0,cv.width,cv.height);g.lineWidth=1;g.strokeStyle="#9b72ff22";
+ for(let x=0;x<cv.width;x+=40)g.strokeRect(x,0,40,cv.height);
+ g.lineWidth=2;if(J.vis){g.fillStyle="#3b2a73";g.fillRect(a.x-a.r*1.3,a.y+a.r+2,a.r*2.6,a.r*3.6);bola(a.x,a.y,a.r,sobre&&J.m==="controle"?"#73e0b0":"#ff8a5c",true);bola(a.x,a.y,a.r+4,"#b18aff");bola(a.x,a.y,a.r/3,"#fff",true)}
+ if(J.marca&&t-J.marca.t<350)bola(J.marca.x,J.marca.y,6+(t-J.marca.t)/25,J.marca.ok?"#73e0b0":"#ff5277");
+ bola(m.x,m.y,10,"#5ce6e6");g.beginPath();g.moveTo(m.x-17,m.y);g.lineTo(m.x-5,m.y);g.moveTo(m.x+5,m.y);g.lineTo(m.x+17,m.y);g.moveTo(m.x,m.y-17);g.lineTo(m.x,m.y-5);g.moveTo(m.x,m.y+5);g.lineTo(m.x,m.y+17);g.stroke()}
+cv.onpointerdown=e=>{if(dedo)return;dedo={id:e.pointerId,x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!J||!dedo||e.pointerId!==dedo.id)return;const k=valores()[J.i].value/130;J.mira.x=Math.max(0,Math.min(cv.width,J.mira.x+(e.clientX-dedo.x)*k));J.mira.y=Math.max(0,Math.min(cv.height,J.mira.y+(e.clientY-dedo.y)*k));dedo.x=e.clientX;dedo.y=e.clientY};
+cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{if(dedo&&e.pointerId===dedo.id)dedo=null};
+function atirar(){if(!J||J.m==="controle")return;const t=performance.now(),a=J.a,m=J.mira,ok=J.vis&&Math.hypot(m.x-a.x,m.y-a.y)<=a.r;
+ J.n++;J.marca={x:m.x,y:m.y,ok,t};if(ok){J.h++;J.tempos.push((t-J.t)/1000)}
+ const dx=a.x-J.de.x,dy=a.y-J.de.y,q=dx*dx+dy*dy;if(J.vis&&q>2500)J.razao.push(((m.x-J.de.x)*dx+(m.y-J.de.y)*dy)/q);
+ const max=MODOS[J.m][2];if(max&&J.n>=max)return fim();alvo()}
+$("fire").onpointerdown=e=>{e.preventDefault();atirar()};
+$("fire").onclick=e=>{if(!e.detail)atirar()};
+function fim(){const j=J;parar();tela("over");const c=j.m==="controle",M=MODOS[j.m];
+ const prec=c?Math.min(100,Math.round(j.dentro/M[3]*100)):j.n?Math.round(j.h/j.n*100):0;
+ const tm=j.tempos.length?j.tempos.reduce((a,b)=>a+b,0)/j.tempos.length:0;
+ const pts=c?prec*10:Math.max(0,j.h*100-(j.n-j.h)*25+(tm?Math.round(Math.max(0,2-tm)*50)*j.h:0));
+ const nota=prec>=80?"Excelente":prec>=60?"Bom":prec>=35?"Em evolução":"Continue treinando";
+ const best=read("nova_best2")[0]||{},rec=Math.max(best[j.m]||0,pts);best[j.m]=rec;write("nova_best2",[best]);
+ const nome=base[j.i][0];write("nova_tests",[{date:new Date().toLocaleDateString("pt-BR"),sight:nome,txt:M[0]+", "+pts+" pts, "+prec+"%"},...read("nova_tests")].slice(0,20));
+ const rz=[...j.razao].sort((a,b)=>a-b),med=rz.length>=5?rz[rz.length>>1]:1,d=med>1.08?-5:med<.92?5:0;
+ const velho=valores(),novo=velho.map((x,i)=>i===j.i?{name:x.name,value:clamp(x.value+d)}:x);
+ const dica=d<0?"Seus tiros tenderam a passar do alvo. Vale testar um pouco menos.":d>0?"Seus tiros tenderam a parar antes do alvo. Vale testar um pouco mais.":c?"Faça movimentos curtos e acompanhe a direção do alvo.":rz.length<5?"Poucos tiros para sugerir um ajuste.":"Sem tendência clara. Mantenha o valor e repita o treino.";
+ $("over").innerHTML=`<div class="panel"><h2>${nota}</h2><p><b style="font-size:40px">${pts}</b> pontos (recorde ${rec})</p><p>Precisão: ${prec}%<br>${c?"Tempo no alvo: "+j.dentro.toFixed(1)+" s":"Acertos: "+j.h+"<br>Erros: "+(j.n-j.h)+"<br>"+(j.m==="reflexo"?"Tempo médio de reação: ":"Tempo médio por acerto: ")+(tm?tm.toFixed(2)+" s":"sem acertos")}</p><p>${dica}</p>${d?`<p><b>${nome}: ${velho[j.i].value} → ${novo[j.i].value}</b></p><button class="primary" id="ap">Aplicar no NOVA</button>`:""}<div class="actions"><button class="secondary" id="rep">Repetir</button><button class="secondary" id="mn">Outros modos</button></div></div>`;
+ if(d)$("ap").onclick=()=>{current=novo;paint();remember();write("nova_hist",[snapshot("Ajuste do treino"),...read("nova_hist")].slice(0,50));$("ap").textContent="Aplicado";$("ap").disabled=true};
+ $("rep").onclick=()=>jogar(j.m);$("mn").onclick=startTest}
+$("quit").onclick=()=>{parar();tab("home")};
+$("gotest").onclick=()=>tab("test");
+/* botão voltar do Android */
+const tabBase=tab;tab=t=>{tabBase(t);try{if(t!=="create"){if(!history.state)history.pushState({n:1},"")}else if(history.state)history.back()}catch(e){}};
+window.onpopstate=()=>{parar();tabBase("create")};
+
+/* revisão por foto: a IA lê o print, revisa e cria a nova */
+let sample=null;
+Promise.resolve(window.claude&&window.claude.use?window.claude.use("sample"):null).then(x=>sample=x).catch(()=>{});
+function campos(v){$("lidos").innerHTML=nomes.map((n,i)=>`<div class="field"><label for="f${i}">${n}</label><input id="f${i}" type="number" inputmode="numeric" min="0" max="200" value="${v[i]}"></div>`).join("")}
+async function preparar(file){
+ const im=await createImageBitmap(file),k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");
+ c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+ return new Promise((ok,no)=>c.toBlob(x=>x?ok(x):no(),"image/jpeg",.9));
+}
+const num=v=>Number.isInteger(v)&&v>=0&&v<=200;
+function criar(novos,antes,texto){
+ current=novos.map((v,i)=>({name:nomes[i],value:v}));paint();fotoAtiva=true;
+ write("nova_count",count()+1);write("nova_hist",[snapshot("Revisão por foto"),...read("nova_hist")].slice(0,50));
+ $("mudou").style.whiteSpace="pre-line";
+ $("mudou").textContent=(texto?texto+"\n\n":"")+"Antes → agora\n"+current.map((x,i)=>x.name+": "+antes[i]+" → "+x.value).join("\n");
+ $("result").classList.remove("show");$("pos").hidden=false;showToast("Nova sensibilidade criada!");
+}
+$("foto").onclick=()=>$("arq").click();
+$("arq").onchange=async()=>{
+ const f=$("arq").files[0];if(!f)return;$("arq").value="";
+ $("rev").hidden=false;$("mudou").textContent="";$("pos").hidden=true;campos(["","","","","",""]);
+ $("rev").scrollIntoView({behavior:"smooth"});
+ if(!sample){$("status").textContent="A leitura por IA não está disponível nesta versão. Digite os 6 números para revisar por regras.";return}
+ $("status").textContent="A IA está lendo sua foto...";$("nova").disabled=$("foto").disabled=true;
  try{
-  const response=await fetch('https://raw.githubusercontent.com/k30648628-cyber/nova/ios-web/www/index.html.gz.b64?rev=3',{cache:'no-store'});
-  if(!response.ok) throw new Error('Não foi possível carregar o aplicativo.');
-  const encoded=(await response.text()).replace(/\s/g,'');
-  const cleanBase64=encoded.replace(/=+$/,'');
-  const paddedBase64=cleanBase64+'='.repeat((4-cleanBase64.length%4)%4);
-  const binary=atob(paddedBase64);
-  const bytes=new Uint8Array(binary.length);
-  for(let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
-  if(!('DecompressionStream' in window)) throw new Error('Este Safari não oferece suporte à abertura desta versão. Atualize o iOS.');
-  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-  let html=await new Response(stream).text();
-  const additions='<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="NOVA">';
-  html=html.replace('</head>',additions+'</head>');
-  document.open();document.write(html);document.close();
- }catch(error){
-  document.getElementById('loading').innerHTML='<div><h1>NOVA</h1><p>Não foi possível abrir o aplicativo.</p><small>'+String(error.message||error)+'</small></div>';
- }
-})();
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+  const r=await sample.json("A imagem deve ser um print da tela de sensibilidade do Free Fire. Leia os valores atuais nesta ordem: Geral, Ponto vermelho, Mira 2x, Mira 4x, Mira AWM, Olhadinha. Nunca invente: valor que não aparece ou está ilegível é null. Depois sugira novos valores inteiros de 0 a 200 a partir dos lidos, com ajustes moderados. O jogador diz sobre a puxada: "+$("puxada").selectedOptions[0].text+". Responda só com JSON: {\"lidos\":[6 itens],\"novos\":[6 itens, null onde lidos for null],\"revisao\":\"até 2 frases em português\"}",{images:[await preparar(f)],cache:false});
+  const l=Array.isArray(r.lidos)?r.lidos:[],v=nomes.map((n,i)=>num(l[i])?l[i]:""),q=v.filter(x=>x!=="").length;
+  campos(v);
+  if(q===6&&Array.isArray(r.novos)&&nomes.every((n,i)=>num(r.novos[i]))){$("status").textContent="Li os 6 valores e criei a nova.";criar(r.novos.slice(0,6),v,String(r.revisao||""))}
+  else $("status").textContent=q?"Li "+q+" de 6 valores. Complete o que falta e toque em Criar nova.":"Não achei os valores nessa foto. Envie o print da tela de sensibilidade.";
+ }catch(e){$("status").textContent="A IA não conseguiu ler agora. Tente de novo ou digite os números."}
+ $("nova").disabled=$("foto").disabled=false;
+};
+$("nova").onclick=()=>{
+ const n=[...$("lidos").querySelectorAll("input")];
+ const falta=n.find(x=>x.value===""||+x.value<0||+x.value>200);
+ if(falta){showToast("Preencha os 6 valores (0 a 200)");falta.focus();return}
+ const d=+$("puxada").value,peso=[1,1,.9,.8,.5,.6],antes=n.map(x=>+x.value);
+ /* sem problema de puxada: aproxima de leve dos valores base do NOVA */
+ const novos=antes.map((v,i)=>clamp(d?v+d*peso[i]:v+Math.max(-4,Math.min(4,(base[i][1]-v)*.15))));
+ criar(novos,antes,"");
+};
+</script>
+<script>
+/* 7.2: painel, histórico, armas, ajustes e perfil */
+const orig=tabBase,novas=["home","cfg","guns","porfoto"];
+let origem="q",fotoAtiva=false;
+let mostra=t=>{if(t==="create"&&fotoAtiva){fotoAtiva=false;const q=read("nova_sensitivity");current=Array.isArray(q.values)?q.values:[];if(current.length)paint();else $("result").classList.remove("show")}orig(t);novas.forEach(i=>$(i).hidden=i!==t);$("volta").hidden=["home","create","porfoto","test"].includes(t);document.querySelectorAll("#base button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===t));
+ if(t==="home")$("ola").textContent=$("avatar").value+" Olá, "+($("nick").value||"Jogador");if(t==="guns")armasUI();window.scrollTo(0,0);traduz()};
+tab=t=>{mostra(t);try{if(t!=="home"){if(!history.state)history.pushState({n:1},"")}else if(history.state)history.back()}catch(e){}};
+window.onpopstate=()=>{parar();mostra("home")};
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const t=b.dataset.go,a=document.querySelector('.tabs [data-t="'+t+'"]');a?a.click():tab(t)});
+$("testar").onclick=()=>tab("test");
+$("sabe").onchange=()=>{const n=$("sabe").value==="0";$("dpi").hidden=n;if(n)$("dpi").value=""};
+/* histórico e favoritos */
+const snap=snapshot;snapshot=n=>({...snap(n),cat:/foto/i.test(n)?"Foto":/treino/i.test(n)?"Treino":/^Arma/.test(n)?"Armas":"Geradas",perfil:["profile","style"].map(i=>$(i).value?$(i).selectedOptions[0].text:"").filter(Boolean).join(" / ")});
+const el=(tag,txt,pai,cls)=>{const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;pai.appendChild(e);return e};
+let filtro="Todas";
+list=(id,key,title,empty)=>{const box=$(id),data=key==="nova_favs"?favorites():read(key);box.textContent="";el("h2",id==="hist"?"Histórico":title,box);
+ const f=el("select","",box);f.setAttribute("aria-label","Filtrar");["Todas","Geradas","Treino","Armas"].forEach(c=>f.add(new Option(c,c)));f.value=filtro;f.onchange=()=>{filtro=f.value;list(id,key,title,empty)};
+ f.hidden=origem==="foto";if(origem==="foto")box.firstChild.textContent+=" por foto";
+ const ver=data.filter(x=>(x.cat==="Foto")===(origem==="foto")).filter(x=>origem==="foto"||filtro==="Todas"||(x.cat||"Geradas")===filtro);if(!ver.length)el("p",origem==="foto"?"Nada salvo por foto ainda.":data.length?"Nada nessa categoria.":empty,box,"note");
+ ver.forEach(x=>{const d=el("div","",box,"item");el("strong",x.name,d);el("small",[x.date,x.perfil].filter(Boolean).join(" | "),d);
+  const det=el("details","",d);el("summary","Ver detalhes",det);x.values.forEach(v=>el("div",v.name+": "+v.value,det));
+  const a=el("div","",d,"actions");el("button","Recuperar",a,"secondary accent").onclick=()=>apply(x);
+  if(key==="nova_hist")el("button","Favoritar",a,"secondary").onclick=()=>showToast(write("nova_favs",[x,...favorites()])?"Favoritada!":"Não deu para salvar");
+  const del=el("button","Excluir",a,"secondary");del.onclick=()=>{if(!del.dataset.ok){del.dataset.ok=1;del.textContent="Tocar de novo";return}data.splice(data.indexOf(x),1);write(key,data);list(id,key,title,empty)}})};
+/* armas: ajuste sobre a sensibilidade do próprio jogador */
+const CAT={Rifles:["SCAR, M4A1, AK",[0,0,3,3,0,0],"Controle o recuo e use 2x/4x à média distância."],Submetralhadoras:["MP40, UMP, MP5",[6,6,2,0,0,4],"Combate de perto, com puxada mais rápida."],Snipers:["AWM, Kar98k, M82B",[-3,-3,0,-4,-8,0],"Mais controle para alinhar o tiro."],Escopetas:["M1014, M1887, SPAS12",[8,8,0,0,0,6],"Giro e puxada rápidos à curta distância."]};
+Object.keys(CAT).forEach(c=>$("cat").add(new Option(c,c)));$("cat").onchange=()=>{armasUI();traduz()};
+function armasUI(){const box=$("gun"),c=$("cat").value,[nomesA,d,txt]=CAT[c];box.textContent="";el("p",nomesA+". "+txt,box);
+ if(!current.length){el("p","Gere sua sensibilidade para ver os valores sugeridos.",box,"note");el("button","Gerar sensibilidade",box,"primary").onclick=()=>tab("create");return}
+ const v=current.map((x,i)=>({name:x.name,value:clamp(x.value+d[i])}));v.forEach((x,i)=>el("div",x.name+": "+current[i].value+" → "+x.value,box));
+ el("p","Sugestão por regras do NOVA sobre os seus valores. Teste no jogo.",box,"note");
+ const item=()=>({...snapshot("Arma: "+c),values:v}),a=el("div","",box,"actions");
+ el("button","Favoritar",a,"secondary").onclick=()=>showToast(write("nova_favs",[item(),...favorites()])?"Favoritada!":"Não deu para salvar");
+ el("button","Comparar",a,"secondary accent").onclick=()=>{write("nova_hist",[item(),...read("nova_hist")].slice(0,50));tab("comp");$("ca").value=0;$("cb").value=options.findIndex(o=>o.name==="Arma: "+c);diff()}}
+/* ajustes */
+const aj=()=>read("nova_cfg")[0]||{vib:true,som:false,avisos:true,lang:"0"};
+{const c=aj();["vib","som","avisos"].forEach(i=>$(i).checked=c[i]);$("lang").value=c.lang}
+$("tbox").appendChild($("theme").parentNode);
+let ac;document.addEventListener("click",e=>{if(!e.target.closest("button"))return;if($("vib").checked&&navigator.vibrate)navigator.vibrate(15);
+ if($("som").checked)try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();g.gain.value=.05;o.connect(g).connect(ac.destination);o.frequency.value=660;o.start();o.stop(ac.currentTime+.05)}catch(e){}});
+const toast=showToast;showToast=m=>{if($("avisos").checked)toast(m)};
+$("salvar").onclick=()=>{const ok=write("nova_cfg",[{vib:$("vib").checked,som:$("som").checked,avisos:$("avisos").checked,lang:$("lang").value}]);traduz();toast(ok?"Alterações salvas":"Não deu para salvar")};
+$("apagar").onclick=()=>{const b=$("apagar");if(!b.dataset.ok){b.dataset.ok=1;b.textContent="Tocar de novo para apagar";return}try{Object.keys(localStorage).filter(k=>k.startsWith("nova_")).forEach(k=>localStorage.removeItem(k));location.reload()}catch(e){}};
+/* idioma: menus e botões principais */
+const DIC={"Gerar sensibilidade":["Generate sensitivity","Generar sensibilidad"],"Teste de Mira":["Aim test","Prueba de mira"],"Minhas Configurações":["My setups","Mis configuraciones"],"Histórico":["History","Historial"],"Armas Recomendadas":["Recommended weapons","Armas recomendadas"],"Configurações":["Settings","Ajustes"],"Comparar":["Compare","Comparar"],"Banco":["Library","Banco"],"Novidades":["News","Novedades"],"Perfil":["Profile","Perfil"],"Início":["Home","Inicio"],"Salvar alterações":["Save changes","Guardar cambios"],"Salvar perfil":["Save profile","Guardar perfil"],"Vibração":["Vibration","Vibración"],"Sons":["Sounds","Sonidos"],"Idioma":["Language","Idioma"],"Nível do aparelho":["Device level","Nivel del aparato"],"Quantos dedos você usa?":["How many fingers?","¿Cuántos dedos usas?"],"Como você costuma jogar?":["Play style","Estilo de juego"],"✦ GERAR MINHA SENSIBILIDADE":["✦ GENERATE MY SENSITIVITY","✦ GENERAR MI SENSIBILIDAD"]};
+function traduz(){const n=+$("lang").value,w=document.createTreeWalker(document.body,4);let t;while(t=w.nextNode()){const o=t.pt??t.nodeValue.trim(),d=DIC[o];if(d){t.pt=o;t.nodeValue=(t.pt===t.nodeValue.trim()?t.nodeValue:o).replace(t.nodeValue.trim(),n?d[n-1]:o)}}}
+/* perfil */
+const foto=d=>{$("img").src=d;$("img").hidden=!d};foto(read("nova_foto")[0]||"");$("bio").value=read("nova_bio")[0]||"";
+$("pic").onchange=async()=>{try{const im=await createImageBitmap($("pic").files[0]),c=document.createElement("canvas"),m=Math.min(im.width,im.height);c.width=c.height=192;c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,192,192);const d=c.toDataURL("image/jpeg",.8);foto(d);showToast(write("nova_foto",[d])?"Foto salva":"Não deu para salvar")}catch(e){showToast("Não deu para abrir a foto")}};
+$("bio").oninput=()=>write("nova_bio",[$("bio").value]);$("perf").onclick=()=>showToast(write("nova_bio",[$("bio").value])?"Perfil salvo":"Não deu para salvar");
+const testes=()=>Number(read("nova_ntests"))||read("nova_tests").length;
+const fimB=fim;fim=()=>{const n=testes();fimB();write("nova_ntests",n+1)};
+const meB=me;me=()=>{meB();el("p","Testes realizados: "+testes(),$("stats"),"note")};
+$("fsave").onclick=()=>showToast(write("nova_favs",[snapshot("Foto "+(favorites().filter(x=>x.cat==="Foto").length+1)),...favorites()])?"Salva nos favoritos!":"Não deu para salvar");
+[["Histórico de fotos","hist"],["Favoritos de fotos","favs"]].forEach(([n,t])=>el("button",n,$("porfoto"),"secondary").onclick=()=>{origem="foto";tab(t)});
+document.addEventListener("click",e=>{if(e.target.closest("[data-go]"))origem="q"},true);
+const abreQ=apply;apply=x=>{if(x.cat!=="Foto"){fotoAtiva=false;abreQ(x);remember();return}
+ current=x.values;fotoAtiva=true;tab("porfoto");$("rev").hidden=$("pos").hidden=false;campos(x.values.map(v=>v.value));$("status").textContent="Recuperada: "+x.name;$("mudou").textContent=""};$("fcopy").onclick=copyValues;$("ftest").onclick=()=>tab("test");
+mostra("home");
+</script>
+<script>
+/* 8.0: temas sazonais. nome, símbolo, cor A, cor B, detalhe, brilho do fundo, fundo, painel */
+const TEMAS={nova:["💜 NOVA Original"],natal:["🎄 Natal","🎄","#c62f3f","#1f8a4c","#e8c25a","#174a2e","#08130e","#13231b"],anonovo:["🎆 Ano Novo","🎆","#7b4dd6","#e8c25a","#f4f1ff","#2b2466","#080818","#161630"],halloween:["🎃 Halloween","🎃","#c85a0a","#6b3fa0","#ffb347","#46200a","#0e0907","#1f1612"],pascoa:["🐰 Páscoa","🐰","#b0559a","#3f9c8f","#ffe08a","#3d2a55","#120e1a","#211a2e"],namorados:["❤️ Namorados","❤️","#d6336c","#8f2451","#ffb3c7","#561a33","#14080e","#27131c"],primavera:["🌸 Primavera","🌸","#c25585","#4c9a5a","#ffd1e1","#27472f","#0c140f","#18261d"],verao:["☀️ Verão","☀️","#d9690f","#0e8ca8","#ffd54a","#0f4a5c","#071318","#10252d"],inverno:["❄️ Inverno","❄️","#2f7fc4","#56709c","#cdeeff","#1c3d63","#08111d","#132236"],gamer:["🎮 Gamer","🎮","#0f9d58","#8a2be2","#39ff88","#12301f","#050807","#101612"]};
+function auto(d){const m=d.getMonth()+1,n=d.getDate();return m===12&&(n===24||n===25)?"natal":(m===12&&n>=26)||(m===1&&n<=5)?"anonovo":"nova"}
+let escolha=read("nova_season")[0];if(escolha!=="auto"&&!TEMAS[escolha])escolha="auto";
+let previa=null,posto=null;
+const neve=document.createElement("div");neve.id="neve";neve.setAttribute("aria-hidden","true");document.body.appendChild(neve);
+const luzes=document.createElement("div");luzes.id="luzes";document.querySelector("main").prepend(luzes);
+function pintar(){const id=previa||(escolha==="auto"?auto(new Date()):escolha);
+ if($("tatual")){$("tatual").textContent="Tema atual: "+TEMAS[escolha==="auto"?auto(new Date()):escolha][0]+(escolha==="auto"?" (automático)":"")+(previa?" | Pré-visualizando: "+TEMAS[previa][0]:"");$("tauto").checked=escolha==="auto";document.querySelectorAll("[data-tm]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tm===id))}
+ if(id===posto)return;posto=id;const b=document.body,[,e,a,v,c,t,bg,pn]=TEMAS[id];neve.textContent="";
+ ["a","b","c","t","bg","panel","e"].forEach(k=>b.style.removeProperty("--"+k));
+ if(id==="nova"){delete b.dataset.season;return}
+ b.dataset.season=id;Object.entries({a,b:v,c,t,bg,panel:pn,e:'"'+e+'"'}).forEach(([k,x])=>b.style.setProperty("--"+k,x));
+ const f={natal:"❄",inverno:"❄",anonovo:"✦",gamer:"▪",verao:"✦"}[id]||e;
+ for(let i=0;i<12;i++){const x=document.createElement("i");x.textContent=f;x.style.cssText="left:"+(i*8.3+2)+"%;font-size:"+(9+i%4*3)+"px;animation-duration:"+(11+i%5*2)+"s;animation-delay:-"+i*1.7+"s";neve.appendChild(x)}}
+function usar(x){escolha=x;previa=null;const ok=write("nova_season",[x]);pintar();showToast(ok?"Tema salvo":"Tema aplicado, mas não deu para salvar")}
+{const box=document.createElement("div");box.innerHTML='<h2>Central de temas</h2><p class="note" id="tatual"></p><label><input type="checkbox" id="tauto" style="width:auto"> Tema automático por data</label><p class="note">Toque num tema para ver a prévia.</p><div class="temas"></div><button class="primary" id="tusar">Usar este tema</button><button class="secondary" id="torig">Restaurar tema original</button><p class="note">A cor abaixo vale para o tema original.</p>';$("tbox").prepend(box);
+ Object.entries(TEMAS).forEach(([id,t])=>{const b=document.createElement("button");b.className="secondary";b.dataset.tm=id;b.textContent=t[0];b.onclick=()=>{previa=id;pintar()};box.querySelector(".temas").appendChild(b)});
+ $("tauto").onchange=()=>usar($("tauto").checked?"auto":auto(new Date()));$("tusar").onclick=()=>previa?usar(previa):showToast("Toque num tema primeiro");$("torig").onclick=()=>usar("nova")}
+const m8=mostra;mostra=t=>{if(t!=="cfg")previa=null;m8(t);pintar()};
+setInterval(pintar,60000);document.addEventListener("visibilitychange",pintar);pintar();
+</script>
+<script>
+/* sem IA (APK ou arquivo): revisão com os valores digitados, sem prometer leitura de foto */
+function semIA(){if(sample)return;document.querySelectorAll('[data-go="porfoto"]').forEach(b=>b.textContent="Revisar minha sensibilidade atual");
+ $("porfoto").querySelector("h2").textContent="Revisar sensibilidade atual";$("desc").textContent="Digite os valores que estão no seu jogo. O NOVA cria um ajuste por regras, sem vínculo com a Garena.";
+ $("foto").hidden=true;$("rev").hidden=false;$("status").textContent="";if(!$("lidos").children.length)campos(["","","","","",""])}
+setTimeout(semIA,1500);
 </script>
 </body>
 </html>
