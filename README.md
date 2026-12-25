@@ -1,15 +1,15 @@
 # NOVA — APK Android
 
-O APK de teste do NOVA é gerado automaticamente pelo GitHub Actions.
+## Baixar o NOVA
 
-## Baixar o APK
+**[⬇️ BAIXAR APK PARA ANDROID](https://github.com/k30648628-cyber/nova/releases/latest/download/app-debug.apk)**
 
-1. Abra a [última compilação do NOVA](https://github.com/k30648628-cyber/nova/actions/runs/51718196660).
-2. Na seção **Artifacts**, toque em **NOVA-APK** para baixar o arquivo.
-3. Abra o ZIP baixado e instale o APK em um aparelho Android.
+A página de versões também fica em [Releases do NOVA](https://github.com/k30648628-cyber/nova/releases).
 
-**Atenção:** este é um APK de teste (*debug*), não é uma versão assinada para publicação na Google Play. O arquivo de compilação do Actions fica disponível por tempo limitado.
+O APK é publicado automaticamente quando uma nova compilação termina com sucesso.
+
+**Atenção:** esta é uma versão de teste (*debug*). Ainda não é uma versão assinada para publicação na Google Play. Para instalar, o Android pode pedir autorização para instalar aplicativos baixados fora da Play Store.
 
 ## Projeto
 
-O código-fonte e os arquivos de compilação estão neste repositório. Cada atualização enviada à branch `main` inicia uma nova compilação.
+O código-fonte e os arquivos de compilação estão neste repositório. Cada atualização enviada à branch `main` inicia uma nova compilação e, se der certo, atualiza o APK na página de Releases.
