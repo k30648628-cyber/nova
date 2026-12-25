@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d20">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NOVA">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>NOVA</title>
+<style>
+html,body{margin:0;min-height:100%;background:#100d20;color:#fff;font-family:system-ui,sans-serif}
+#loading{min-height:100vh;display:grid;place-content:center;text-align:center;padding:24px;box-sizing:border-box}
+#loading p{color:#c7c0dc}
+#loading small{color:#9188aa}
+</style>
+</head>
+<body>
+<div id="loading"><div><h1>NOVA</h1><p>Preparando o NOVA para seu dispositivo…</p><small>Isso pode levar alguns segundos.</small></div></div>
+<script>
+(async()=>{
+ try{
+  const response=await fetch('./www/index.html.gz.b64',{cache:'no-store'});
+  if(!response.ok) throw new Error('Não foi possível carregar o aplicativo.');
+  const encoded=(await response.text()).replace(/\s/g,'');
+  const binary=atob(encoded);
+  const bytes=new Uint8Array(binary.length);
+  for(let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
+  if(!('DecompressionStream' in window)) throw new Error('Este Safari não oferece suporte à abertura desta versão. Atualize o iOS.');
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  let html=await new Response(stream).text();
+  const additions='<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="NOVA">';
+  html=html.replace('</head>',additions+'</head>');
+  document.open();document.write(html);document.close();
+ }catch(error){
+  document.getElementById('loading').innerHTML='<div><h1>NOVA</h1><p>Não foi possível abrir o aplicativo.</p><small>'+String(error.message||error)+'</small></div>';
+ }
+})();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+</script>
+</body>
+</html>
