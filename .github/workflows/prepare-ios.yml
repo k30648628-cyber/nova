@@ -1,0 +1,55 @@
+name: Preparar versão iPhone do NOVA
+
+on:
+  push:
+    branches: [ios-web]
+    paths:
+      - 'nova-android.zip'
+      - '.github/workflows/prepare-ios.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  preparar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar branch iOS
+        uses: actions/checkout@v4
+        with:
+          ref: ios-web
+          fetch-depth: 0
+
+      - name: Extrair o HTML completo do app
+        run: |
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+
+          archive = Path("nova-android.zip")
+          target = "nova/app/src/main/assets/index.html"
+          with zipfile.ZipFile(archive) as z:
+              matches = [n for n in z.namelist() if n.replace("\\", "/").endswith(target)]
+              if not matches:
+                  print("Arquivos HTML encontrados:")
+                  print("\\n".join(n for n in z.namelist() if n.lower().endswith(".html")))
+                  raise SystemExit("Não encontrei o HTML principal esperado; nada foi publicado.")
+              data = z.read(matches[0])
+          if len(data) < 30000 or b"<html" not in data[:2000].lower():
+              raise SystemExit("O HTML extraído parece incompleto; publicação cancelada.")
+          Path("index.html").write_bytes(data)
+          print(f"HTML extraído: {len(data)} bytes")
+          PY
+
+      - name: Salvar somente na branch iOS
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "O index.html já está atualizado."
+          else
+            git commit -m "Build iPhone web app from NOVA source"
+            git push origin HEAD:ios-web
+          fi
