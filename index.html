@@ -25,7 +25,9 @@ html,body{margin:0;min-height:100%;background:#100d20;color:#fff;font-family:sys
   const response=await fetch('./www/index.html.gz.b64',{cache:'no-store'});
   if(!response.ok) throw new Error('Não foi possível carregar o aplicativo.');
   const encoded=(await response.text()).replace(/\s/g,'');
-  const binary=atob(encoded);
+  const cleanBase64=encoded.replace(/=+$/,'');
+  const paddedBase64=cleanBase64+'='.repeat((4-cleanBase64.length%4)%4);
+  const binary=atob(paddedBase64);
   const bytes=new Uint8Array(binary.length);
   for(let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
   if(!('DecompressionStream' in window)) throw new Error('Este Safari não oferece suporte à abertura desta versão. Atualize o iOS.');
